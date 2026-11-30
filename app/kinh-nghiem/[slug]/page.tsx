@@ -45,8 +45,8 @@ export default async function ArticlePage({ params }: Props) {
       </section>
     );
   });
-  const firstAfterImage = article.showFirstSectionBeforeImage ? 1 : 0;
-  const articleImages = new Set([article.image]);
+  const firstAfterImage = article.image && article.showFirstSectionBeforeImage ? 1 : 0;
+  const articleImages = new Set(article.image ? [article.image] : []);
   for (const { blocks } of article.sections) {
     for (const block of blocks ?? []) {
       if (block.type === 'image') articleImages.add(block.src);
@@ -68,7 +68,7 @@ export default async function ArticlePage({ params }: Props) {
           '@id': `${url}#article`,
           headline: article.title,
           description: article.description,
-          image: [absoluteUrl(article.image)],
+          ...(article.image && { image: [absoluteUrl(article.image)] }),
           datePublished: article.date,
           dateModified: article.updatedAt ?? article.date,
           inLanguage: 'vi-VN',
@@ -111,17 +111,17 @@ export default async function ArticlePage({ params }: Props) {
               </>
             )}
           </p>
-          {article.showFirstSectionBeforeImage && sections[0]}
-          <figure className="article-figure">
+          {firstAfterImage === 1 && sections[0]}
+          {article.image && <figure className="article-figure">
             <ResponsiveImage
               src={article.image}
-              alt={article.imageAlt}
+              alt={article.imageAlt ?? ''}
               sizes="(max-width: 760px) calc(100vw - 36px), 780px"
               loading={article.showFirstSectionBeforeImage ? 'lazy' : undefined}
               fetchPriority={article.showFirstSectionBeforeImage ? undefined : 'high'}
             />
             {article.imageCaption && <figcaption>{article.imageCaption}</figcaption>}
-          </figure>
+          </figure>}
           {article.sections.length >= 3 && (
             <nav className="article-toc" aria-labelledby="article-toc-title">
               <h2 id="article-toc-title">Trong bài viết này</h2>

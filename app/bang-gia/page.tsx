@@ -80,6 +80,7 @@ export default async function Prices({
         </section>
         <PriceLookup initialQuery={q} initialRegion={region} initialSeats={seats} />
         <PriceNotes />
+        <p>Đối chiếu <a href="/thue-xe-noi-thanh-tphcm">hai gói nội thành TP.HCM</a> hoặc <a href="/thue-xe-di-tinh">chọn điểm đi tỉnh theo vùng</a> để chuẩn bị lịch trước khi hỏi giá.</p>
         <section className="article-layout">
           <h2>Tra giá khi một khu vực có nhiều điểm trả</h2>
           <ul>

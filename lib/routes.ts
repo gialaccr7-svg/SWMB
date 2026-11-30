@@ -6,6 +6,7 @@ import { destinations, destinationPath } from './content/destinations';
 import { seatRouteCounts, seatRouteDestinations, seatRoutePath } from './content/seat-routes';
 import { rentalCategoryUpdatedAt } from './content/rental-categories';
 import { seatRouteUpdatedAt } from './content/seat-route-trip-tips';
+import { regionalRoutes, regionalRouteUpdatedAt } from './content/regional-routes';
 
 /** Indexable paths only. Filter queries and API endpoints never enter the sitemap. */
 export function publicPages() {
@@ -16,20 +17,23 @@ export function publicPages() {
       '/bang-gia',
       '/dich-vu',
       '/xe-cuoi',
+      '/thue-xe-noi-thanh-tphcm',
+      '/thue-xe-di-tinh',
       '/kinh-nghiem',
       '/gioi-thieu',
       '/chinh-sach',
       '/bao-mat',
     ].map((path) => ({
       path,
-      lastModified: ['/bang-gia', '/dich-vu', '/xe-cuoi', '/kinh-nghiem'].includes(path)
-        ? '2026-11-27'
+      lastModified: ['/kinh-nghiem', '/bang-gia', '/dich-vu', '/xe-cuoi', '/thue-xe-noi-thanh-tphcm', '/thue-xe-di-tinh'].includes(path)
+        ? regionalRouteUpdatedAt
         : undefined,
     })),
     ...destinations.map((item) => ({
       path: destinationPath(item.slug),
       lastModified: item.updatedAt,
     })),
+    ...regionalRoutes.map((item) => ({ path: destinationPath(item.slug), lastModified: regionalRouteUpdatedAt })),
     ...seatRouteDestinations.flatMap((destination) =>
       seatRouteCounts.map((seats) => ({
         path: seatRoutePath(seats, destination.slug),

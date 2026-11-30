@@ -11,17 +11,20 @@ import {
   type PriceRoute,
 } from '@/lib/pricing';
 import { destinations, destinationPath } from '@/lib/content/destinations';
+import { regionalRoutes } from '@/lib/content/regional-routes';
 
 export function PriceLookup({
   rows = routePrices,
   initialQuery = '',
   initialRegion = '',
   initialSeats = '',
+  currentRoute,
 }: {
   rows?: PriceRoute[];
   initialQuery?: string;
   initialRegion?: string;
   initialSeats?: string;
+  currentRoute?: string;
 }) {
   const [query, setQuery] = useState(initialQuery);
   const [region, setRegion] = useState(initialRegion);
@@ -109,7 +112,8 @@ export function PriceLookup({
           </thead>
           <tbody>
             {filtered.map((row) => {
-              const guide = destinations.find((item) => item.region === row.region);
+              const guide = regionalRoutes.find((item) => item.priceIds[0] === row.id)
+                ?? destinations.find((item) => item.region === row.region);
               return (
                 <tr
                   key={row.id}
@@ -120,7 +124,7 @@ export function PriceLookup({
                   <th scope="row">
                     {row.destination}
                     <small>{row.region}</small>
-                    {guide && <a href={destinationPath(guide.slug)}>Xem tuyến {guide.name}</a>}
+                    {guide && guide.slug !== currentRoute && <a href={destinationPath(guide.slug)}>Xem tuyến {guide.name}</a>}
                   </th>
                   <td>{row.duration}</td>
                   <td>{row.km ?? '—'}</td>

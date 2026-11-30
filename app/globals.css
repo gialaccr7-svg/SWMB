@@ -1398,7 +1398,7 @@ footer {
   border: 1px solid var(--line);
   border-radius: 8px;
 }
-.editorial-card h2 {
+.editorial-card :is(h2, h3) {
   font-size: 21px;
   margin: 14px 0;
 }

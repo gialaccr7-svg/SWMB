@@ -1,6 +1,10 @@
 import { tripPlanningArticles } from './trip-planning-articles.ts';
 import { travelGuides } from './travel-guides-2026-11.ts';
 import { vehiclePlanningArticles } from './vehicle-planning-articles.ts';
+import { vehicleLogisticsArticles } from './vehicle-logistics-articles.ts';
+import { bookingGuidesV2 } from './booking-guides-v2.ts';
+import { routeGuidesV2 } from './route-guides-v2.ts';
+import { planningGuidesV2 } from './planning-guides-v2.ts';
 import { routePlanningArticles } from './route-planning-articles.ts';
 import { contact } from '../contact.ts';
 
@@ -18,8 +22,8 @@ export type Article = {
   topics?: string[];
   description: string;
   category: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
   imageCaption?: string;
   date: string;
   updatedAt?: string;
@@ -29,10 +33,14 @@ export type Article = {
 };
 /** Add an article here: list, detail route, metadata and sitemap update automatically. */
 export const articles: Article[] = [
+  ...vehicleLogisticsArticles,
   ...vehiclePlanningArticles,
   ...routePlanningArticles,
   ...travelGuides,
   ...tripPlanningArticles,
+  ...bookingGuidesV2,
+  ...routeGuidesV2,
+  ...planningGuidesV2,
   {
     slug: 'di-cho-noi-cai-rang-tu-tp-hcm',
     topics: ['can-tho'],

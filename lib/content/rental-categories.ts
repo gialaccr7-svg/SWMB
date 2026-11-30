@@ -6,10 +6,10 @@ type RentalCategoryGuide = {
   checklist: string[];
   alternative: SeatCount;
   decision: string;
-  article: { slug: string; label: string };
+  articles: { slug: string; label: string }[];
 };
 
-export const rentalCategoryUpdatedAt = '2026-11-27';
+export const rentalCategoryUpdatedAt = '2026-11-28';
 
 /** Editorial guidance, without promises about a particular vehicle's capacity or availability. */
 export const rentalCategoryGuides: Record<SeatCount, RentalCategoryGuide> = {
@@ -25,7 +25,10 @@ export const rentalCategoryGuides: Record<SeatCount, RentalCategoryGuide> = {
     ],
     alternative: 7,
     decision: 'Khi đón ít người ở Tân Sơn Nhất hoặc đi công tác trong ngày, hỏi xe 4 chỗ nếu đủ ghế và cốp cho hành lý thực tế. Với xe đẩy gấp hoặc nhiều vali cứng đi Vũng Tàu, gửi kích thước kiện lớn và hỏi cả phương án 7 chỗ trên cùng một lịch.',
-    article: { slug: 'chon-xe-4-hay-7-cho-di-vung-tau', label: 'So xe 4 và 7 chỗ khi đi cùng trẻ nhỏ' },
+    articles: [
+      { slug: 'xe-4-cho-di-hop-nhieu-diem', label: 'Xếp giờ đợi khi đi họp nhiều điểm' },
+      { slug: 'chon-xe-4-hay-7-cho-di-vung-tau', label: 'So xe 4 và 7 chỗ khi đi cùng trẻ nhỏ' },
+    ],
   },
   7: {
     description:
@@ -34,12 +37,14 @@ export const rentalCategoryGuides: Record<SeatCount, RentalCategoryGuide> = {
       'Lập danh sách điểm đón và các điểm nghỉ nếu đi cùng gia đình. Khi có trẻ nhỏ, người lớn tuổi hoặc xe đẩy, trao đổi nhu cầu trước để kiểm tra cách bố trí trên xe được giao.',
     checklist: [
       'Số người lớn, trẻ em và nhu cầu hỗ trợ trong chuyến đi.',
-      'Số vali, xe đẩy hoặc đồ dùng cồng kềnh cần mang.',
+      'Số vali, xe đẩy và ảnh khoang đồ khi các ghế cần dùng vẫn mở.',
       'Điều kiện đường vào điểm đón, nơi lưu trú và điểm đến.',
     ],
     alternative: 16,
     decision: 'Với gia đình đi Vũng Tàu hoặc Cần Thơ, kiểm tra chỗ để vali khi các ghế cần dùng đều mở. Nếu phải gập ghế đang cần hoặc có thêm đồ chung, hỏi xe 16 chỗ với cùng danh sách người và đồ.',
-    article: { slug: 'chon-xe-7-hay-16-cho-khi-nhieu-hanh-ly', label: 'So xe 7 và 16 chỗ cho nhóm nhiều vali' },
+    articles: [
+      { slug: 'chon-xe-7-hay-16-cho-khi-nhieu-hanh-ly', label: 'Kiểm khoang đồ khi mở hàng ghế cuối và so xe 7 với 16 chỗ' },
+    ],
   },
   16: {
     description:
@@ -53,7 +58,10 @@ export const rentalCategoryGuides: Record<SeatCount, RentalCategoryGuide> = {
     ],
     alternative: 29,
     decision: 'Với nhóm công ty có giờ họp cố định, chốt nơi xe được dừng để điểm danh và xếp đồ trước khi hẹn giờ cả đoàn. Nếu cần nhiều điểm đón, ghi số khách và số kiện lên ở từng điểm để xác nhận thứ tự đón.',
-    article: { slug: 'chon-diem-tap-ket-khi-thue-xe-16-cho', label: 'Cách chọn điểm tập kết cho nhóm đi xe 16 chỗ' },
+    articles: [
+      { slug: 'chon-diem-tap-ket-khi-thue-xe-16-cho', label: 'Cách chọn điểm tập kết cho nhóm đi xe 16 chỗ' },
+      { slug: 'xe-16-cho-nhieu-thung-do-su-kien', label: 'Kiểm khoang xe khi đoàn mang nhiều thùng đồ sự kiện' },
+    ],
   },
   29: {
     description:
@@ -62,12 +70,14 @@ export const rentalCategoryGuides: Record<SeatCount, RentalCategoryGuide> = {
       'Lịch sự kiện nên có giờ khai mạc, kết thúc và các lượt di chuyển của đoàn. Thống nhất vị trí tập kết và nơi xe chờ; nếu có nhiều nhóm khách, ghi rõ số người của từng lượt.',
     checklist: [
       'Danh sách nhóm khách và khung giờ của từng lượt di chuyển.',
-      'Hành lý cá nhân, thiết bị sự kiện và kích thước đồ lớn.',
+      'Số kiện thiết bị, kích thước thùng lớn nhất, cổng và giờ bàn giao thiết bị.',
       'Khả năng tiếp cận nơi tập kết và vị trí đỗ tại sự kiện.',
     ],
     alternative: 45,
     decision: 'Nếu đoàn đi hội nghị kèm thùng thiết bị, kiểm riêng khoang đồ và cổng nhận thiết bị. Với chuyến Cần Thơ có thuyền, ghi giờ đưa khách xuống bến và giờ xe quay lại đón để tính phần chờ.',
-    article: { slug: 'thue-xe-29-hay-45-cho-cho-doan-cong-ty', label: 'So xe 29 và 45 chỗ cho đoàn công ty' },
+    articles: [
+      { slug: 'thue-xe-29-hay-45-cho-cho-doan-cong-ty', label: 'So xe 29 và 45 chỗ cho đoàn có thiết bị' },
+    ],
   },
   45: {
     description:
@@ -81,6 +91,9 @@ export const rentalCategoryGuides: Record<SeatCount, RentalCategoryGuide> = {
     ],
     alternative: 29,
     decision: 'Với đoàn đi Nha Trang, xác nhận chỗ xe dừng dỡ hành lý, nơi đỗ và các lượt xe cần chạy từng ngày. Nếu đoàn khoảng 50 người, gửi tổng khách và đồ để điều xe tính phương án nhiều xe phù hợp.',
-    article: { slug: 'di-nha-trang-3-ngay-2-dem-tu-tphcm-bang-xe-rieng', label: 'Cách lập lịch xe đi Nha Trang nhiều ngày' },
+    articles: [
+      { slug: 'xe-45-cho-kiem-loi-vao-khach-san', label: 'Kiểm đường vào, chỗ dỡ vali và bãi đỗ khách sạn' },
+      { slug: 'di-nha-trang-3-ngay-2-dem-tu-tphcm-bang-xe-rieng', label: 'Cách lập lịch xe đi Nha Trang nhiều ngày' },
+    ],
   },
 };

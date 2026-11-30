@@ -28,7 +28,10 @@ export default function Home() {
           <div>
             <p className="eyebrow">KHỞI HÀNH TỪ TP.HCM</p>
             <h2>Giá rõ ràng cho điểm đến của bạn</h2>
-            <p>Tra 166 tuyến cho xe 4–45 chỗ và tham khảo gợi ý hành trình.</p>
+            <p>
+              Xem <a href="/thue-xe-noi-thanh-tphcm">gói thuê xe nội thành</a> hoặc{' '}
+              <a href="/thue-xe-di-tinh">chọn tuyến đi tỉnh theo vùng</a>.
+            </p>
           </div>
           <a className="text-link" href="/bang-gia">
             Xem toàn bộ bảng giá →

@@ -70,7 +70,11 @@ export default async function Category({ params }: { params: Promise<{ category:
           </p>
           <h2>Chuẩn bị lịch trình cho xe {n} chỗ</h2>
           <p>{guide.planning}</p>
-          <p><a className="text-link" href={articlePath(guide.article.slug)}>{guide.article.label}</a></p>
+          {guide.articles.map(({ slug, label }) => (
+            <p key={slug}>
+              <a className="text-link" href={articlePath(slug)}>{label}</a>
+            </p>
+          ))}
           <h2>Chỗ ngồi và hành lý: cần kiểm tra gì?</h2>
           <ul>
             {guide.checklist.map((item) => (

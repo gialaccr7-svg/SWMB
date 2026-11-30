@@ -390,7 +390,7 @@ export const travelGuides: Article[] = [
       'Chọn xe 29 hay 45 chỗ cho đoàn công ty theo số khách, hành lý, thiết bị và bãi đỗ. Có checklist lịch đưa đón và cách so sánh báo giá.',
     category: 'Xe đoàn và sự kiện',
     date: '2026-11-17',
-    updatedAt: '2026-11-27',
+    updatedAt: '2026-11-28',
     showFirstSectionBeforeImage: true,
     image: '/images/bus.jpg',
     imageAlt: 'Ảnh minh họa xe khách du lịch cho chương trình đưa đón đoàn công ty',
@@ -449,7 +449,8 @@ export const travelGuides: Article[] = [
       {
         heading: 'Lập lịch sự kiện theo từng lượt đón trả',
         blocks: [
-          paragraph('Khi đoàn có thùng thiết bị, phân công người nhận đồ ở điểm đến và hỏi ban tổ chức xe có thể dừng ở cổng nào. Nếu số khách thay đổi sát ngày hoặc đông hơn số ghế đã xác nhận, báo lại trước khi chia danh sách theo xe.'),
+          paragraph('Với xe 29 chỗ chở thiết bị, gửi kích thước thùng lớn nhất và hỏi xe có dừng được ở cổng kỹ thuật vào giờ nhận hàng hay không. Nếu khách xuống ở sảnh chính còn thiết bị giao ở cổng khác, ghi hai ghim và hai khung giờ. Phân công người kiểm đếm kiện khi dỡ và xác nhận xe có cần quay lại lấy thiết bị sau sự kiện.'),
+          paragraph('Nếu số khách thay đổi sát ngày hoặc đông hơn số ghế đã xác nhận, báo lại trước khi chia danh sách theo xe.'),
           checklist([
             'Ghi giờ đoàn phải có mặt tại sự kiện, thời gian lên xuống xe và khoảng dự phòng tập trung.',
             'Mỗi lượt có điểm đón, giờ đón, số khách, người phụ trách và nơi trả cụ thể.',

@@ -36,6 +36,10 @@ export default function Services() {
           </div>
         </div>
         <article className="article-layout">
+          <section id="noi-thanh">
+            <h2>Thuê xe nội thành TP.HCM theo giờ</h2>
+            <p>Gửi ghim theo thứ tự, giờ cần có mặt và thời gian chờ để kiểm lịch công tác hoặc tham quan. <a href="/thue-xe-noi-thanh-tphcm">Xem hai gói nội thành và giá theo cỡ xe</a>.</p>
+          </section>
           <section id="du-lich">
             <h2>Du lịch & đi tỉnh</h2>
             <p>
@@ -49,6 +53,7 @@ export default function Services() {
             <a className="text-link" href="/doi-xe">
               Xem xe du lịch
             </a>
+            <p><a href="/thue-xe-di-tinh">Chọn điểm đến và lịch một chiều, khứ hồi hoặc nhiều ngày</a>.</p>
             <p>
               Nếu chưa thấy địa chỉ muốn đến, gửi ghim nơi trả và các điểm ghé qua Zalo. Bạn có
               thể tra trước <a href="/bang-gia">bảng giá theo điểm đến</a> và xem{' '}

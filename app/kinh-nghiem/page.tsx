@@ -8,6 +8,8 @@ export const metadata = seo(
   '/kinh-nghiem',
 );
 export default function Blog() {
+  const grouped = Map.groupBy(listArticles(), (article) => article.category);
+  const categories = [...grouped.entries()];
   return (
     <main id="main">
       <PageBanner
@@ -15,22 +17,30 @@ export default function Blog() {
         description="Cách chọn xe theo số khách và hành lý, xếp lịch đi tỉnh, đón sân bay và kiểm tra báo giá trước khi đặt."
       />
       <section className="section container">
-        <div className="editorial-grid">
-          {listArticles().map((a, i) => (
-            <article className="editorial-card" key={a.slug}>
-              <span className="eyebrow">
-                {String(i + 1).padStart(2, '0')} · {a.category}
-              </span>
-              <h2>
-                <a href={articlePath(a.slug)}>{a.title}</a>
-              </h2>
-              <p>{a.description}</p>
-              <a className="text-link" href={articlePath(a.slug)}>
-                Đọc bài viết
-              </a>
-            </article>
+        <nav aria-label="Chủ đề kinh nghiệm" className="route-guides">
+          {categories.map(([category], index) => (
+            <a key={category} href={`#chu-de-${index + 1}`}>
+              {category}
+            </a>
           ))}
-        </div>
+        </nav>
+        {categories.map(([category, guides], index) => (
+          <section key={category} aria-labelledby={`chu-de-${index + 1}`}>
+            <h2 className="route-heading" id={`chu-de-${index + 1}`}>
+              {category}
+            </h2>
+            <div className="editorial-grid">
+              {guides.map((guide) => (
+                <article className="editorial-card" key={guide.slug}>
+                  <h3>
+                    <a href={articlePath(guide.slug)}>{guide.title}</a>
+                  </h3>
+                  <p>{guide.description}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
       </section>
     </main>
   );

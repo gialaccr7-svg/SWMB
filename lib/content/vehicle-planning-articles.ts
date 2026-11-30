@@ -103,6 +103,7 @@ export const vehiclePlanningArticles: Article[] = [
     topics: ['chon-xe', 'doan'],
     category: 'Chọn xe du lịch',
     date: '2026-11-27',
+    updatedAt: '2026-11-28',
     image: '/images/kia-carnival-1.jpg',
     imageAlt: 'Kia Carnival nhìn từ bên ngoài dùng để minh họa mẫu xe',
     imageCaption: 'Ảnh minh họa mẫu xe. Cách bố trí ghế và khoang đồ tùy xe dự kiến.',
@@ -145,6 +146,13 @@ export const vehiclePlanningArticles: Article[] = [
               ],
             ],
           },
+        ],
+      },
+      {
+        heading: 'Kiểm phần cốp còn lại khi mở hàng ghế cuối',
+        paragraphs: [
+          'Nếu nhóm cần dùng hàng ghế cuối, xin ảnh khoang đồ chụp từ cửa sau lúc hàng ghế đó đang mở. Ghi có cần dùng cả hàng hay chỉ một phần để nhà xe kiểm cấu hình của chiếc xe dự kiến.',
+          'Với vali cứng hoặc xe đẩy, hãy gửi kích thước ngoài gồm bánh và tay cầm. Hỏi cùng lúc kiện có qua được miệng cốp, cửa sau có đóng được và đủ chỗ cho những món còn lại hay không. Nếu cách xếp buộc phải gập ghế của khách, hãy hỏi phương án khác bằng cùng danh sách đồ.',
         ],
       },
       {

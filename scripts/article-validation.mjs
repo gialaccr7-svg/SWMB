@@ -30,7 +30,8 @@ export async function validateImage(src, alt) {
 }
 
 export async function validateSections(article, paths) {
-  await validateImage(article.image, article.imageAlt);
+  if (article.image !== undefined || article.imageAlt !== undefined)
+    await validateImage(article.image, article.imageAlt);
   for (const section of article.sections) {
     assert(section.heading.trim(), 'Missing section heading');
     assert(section.paragraphs?.length || section.blocks?.length, 'Empty section');

@@ -269,9 +269,13 @@ for (const canonical of sitemapUrls) {
     const schema = JSON.parse(match[1]);
     if (schema['@type'] === 'Article') {
       assert(
-        schema.image?.length && schema.author?.url && schema.publisher?.['@id'],
+        schema.headline && schema.author?.url && schema.publisher?.['@id'],
         `${path}: incomplete Article schema`,
       );
+      if (html.includes('class="article-figure"')) {
+        assert(schema.image?.length, `${path}: missing Article image`);
+        assert(schema.image.every((image) => new URL(image).origin === expectedOrigin), `${path}: invalid Article image origin`);
+      }
       assert.equal(new URL(schema.mainEntityOfPage['@id']).href, canonical);
       assert(
         html.includes(schema.author.url.replace(expectedOrigin, '')),

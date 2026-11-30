@@ -5,8 +5,11 @@ import { VehicleCard } from '@/components/vehicle-card';
 import { findVehicles } from '@/lib/services/vehicle-service';
 import { site } from '@/lib/site';
 import { seo } from '@/lib/seo';
+import { ArticleContent } from '@/components/article-content';
+
+const title = 'Thuê xe cưới TP.HCM: xe hoa và xe chở khách';
 export const metadata = seo(
-  'Thuê xe cưới Mercedes-Benz & xe hoa',
+  title,
   'Xe cưới Mercedes-Benz và xe đưa đón gia đình hai bên. Tư vấn dòng xe, lịch đón dâu và trang trí theo nhu cầu.',
   '/xe-cuoi',
   { image: '/images/xecuoi.jpg' },
@@ -15,7 +18,7 @@ export default function Wedding() {
   return (
     <main id="main">
       <PageBanner
-        title="Thuê xe cưới Mercedes-Benz & xe hoa"
+        title={title}
         description="Tư vấn xe đón dâu và xe đưa đón khách cưới tại TP.HCM theo giờ làm lễ, địa chỉ hai nhà và lịch đến nhà hàng."
       />
       <section className="container wedding-section">
@@ -55,6 +58,16 @@ export default function Wedding() {
           ))}
         </div>
         <article className="article-layout">
+          <h2>Lập hai lịch xe cho ngày cưới</h2>
+          <ArticleContent blocks={[{
+            type: 'table',
+            caption: 'Thông tin để xếp xe hoa và xe đưa đón khách',
+            columns: ['Lượt xe', 'Giờ và địa chỉ cần gửi', 'Điều cần xác nhận'],
+            rows: [
+              ['Xe hoa đón dâu', 'Giờ lắp hoa, giờ đón dâu, nhà hai họ và giờ làm lễ.', 'Mẫu xe dự kiến, màu, người lắp hoa, chỗ đỗ khi chụp ảnh và giờ kết thúc.'],
+              ['Xe đưa đón khách', 'Ghim gom từng nhóm, giờ tới nhà hàng và giờ đón về.', 'Số khách từng lượt, cổng đón trả và người kiểm đủ khách.'],
+            ],
+          }]} />
           <h2>Chuẩn bị trước khi đặt xe cưới</h2>
           <ul>
             <li>Ngày cưới, giờ đón dâu và thời gian cần xe có mặt.</li>
@@ -68,6 +81,7 @@ export default function Wedding() {
             lịch trình. Dòng xe cụ thể được chốt sau khi kiểm tra tình trạng sẵn có vào ngày bạn
             chọn.
           </p>
+          <p>Xem <a href="/thue-xe/16-cho">xe 16 chỗ</a>, <a href="/thue-xe/29-cho">xe 29 chỗ</a> hoặc <a href="/thue-xe/45-cho">xe 45 chỗ</a> theo số khách từng lượt. Gửi lịch xe hoa và xe đoàn riêng để nhận báo giá cho ngày cưới.</p>
           <a className="text-link" href="/kinh-nghiem/chuan-bi-thue-xe-cuoi">
             Đọc hướng dẫn chuẩn bị thuê xe cưới
           </a>

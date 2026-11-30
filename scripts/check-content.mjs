@@ -7,6 +7,8 @@ import { seatCounts, vehicleBrands } from '../lib/catalog.ts';
 import { rentalCategoryGuides } from '../lib/content/rental-categories.ts';
 import { validateSections, validateInline } from './article-validation.mjs';
 import { destinations } from '../lib/content/destinations.ts';
+import { regionalRoutes } from '../lib/content/regional-routes.ts';
+import prices from '../lib/content/route-prices.json' with { type: 'json' };
 import {
   seatRouteCounts,
   seatRouteDestinations,
@@ -20,6 +22,8 @@ const articlePaths = new Set([
   '/doi-xe',
   '/bang-gia',
   '/dich-vu',
+  '/thue-xe-noi-thanh-tphcm',
+  '/thue-xe-di-tinh',
   '/xe-cuoi',
   '/kinh-nghiem',
   '/gioi-thieu',
@@ -28,11 +32,21 @@ const articlePaths = new Set([
   ...vehicles.map((item) => `/doi-xe/${item.slug}`),
   ...articles.map((item) => `/kinh-nghiem/${item.slug}`),
   ...destinations.map((item) => `/tuyen-xe/${item.slug}`),
+  ...regionalRoutes.map((item) => `/tuyen-xe/${item.slug}`),
   ...seatCounts.map((seats) => `/thue-xe/${seats}-cho`),
   ...seatRouteDestinations.flatMap((destination) =>
     seatRouteCounts.map((seats) => seatRoutePath(seats, destination.slug)),
   ),
 ]);
+
+const destinationSlugs = new Set(destinations.map(({ slug }) => slug));
+const priceIds = new Set(prices.routes.map(({ id }) => id));
+for (const route of regionalRoutes) {
+  assert(!destinationSlugs.has(route.slug), `${route.slug}: duplicate destination`);
+  destinationSlugs.add(route.slug);
+  assert(new Set(route.priceIds).size === route.priceIds.length, `${route.slug}: duplicate price row`);
+  for (const id of route.priceIds) assert(priceIds.has(id), `${route.slug}: missing price row ${id}`);
+}
 
 // Catch editorial mistakes before they become broken routes or invalid sitemap entries.
 for (const [name, items] of [
@@ -114,8 +128,6 @@ for (const article of articles) {
     );
   }
   assert(article.title.trim() && article.sections.length, article.slug);
-  assert(article.imageAlt.trim(), `${article.slug}: missing image alt`);
-  await access(new URL(`../public${article.image}`, import.meta.url));
   for (const date of [article.date, article.updatedAt].filter(Boolean)) {
     assert.match(date, /^\d{4}-\d{2}-\d{2}$/, `${article.slug}: invalid date`);
     assert.equal(

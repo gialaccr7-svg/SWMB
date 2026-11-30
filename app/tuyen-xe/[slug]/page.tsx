@@ -9,16 +9,20 @@ import { StructuredData } from '@/components/structured-data';
 import { PriceLookup } from '@/components/price-lookup';
 import { PriceNotes } from '@/components/price-notes';
 import { articlePath } from '@/lib/paths';
+import { regionalRoutes } from '@/lib/content/regional-routes';
+import { RegionalRoutePage } from '@/components/regional-route-page';
 
 const vungTauTitle = 'Thuê xe đi Vũng Tàu từ TP.HCM';
 const vungTauDescription =
   'Thuê xe có tài xế từ TP.HCM đi Vũng Tàu. Tra giá tham khảo chuyến 1 ngày theo số chỗ và xem thông tin cần gửi để chốt giá theo lịch của bạn.';
 
 export function generateStaticParams() {
-  return destinations.map(({ slug }) => ({ slug }));
+  return [...destinations, ...regionalRoutes].map(({ slug }) => ({ slug }));
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const regional = regionalRoutes.find((item) => item.slug === slug);
+  if (regional) return seo(`Thuê xe từ TP.HCM đi ${regional.name} có tài xế`, regional.intro, destinationPath(slug));
   const guide = destinations.find((item) => item.slug === slug);
   if (!guide) notFound();
   return seo(
@@ -29,6 +33,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 export default async function Destination({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const regional = regionalRoutes.find((item) => item.slug === slug);
+  if (regional) return <RegionalRoutePage route={regional} />;
   const guide = destinations.find((item) => item.slug === slug);
   if (!guide) notFound();
   const isVungTau = slug === 'vung-tau';
@@ -162,6 +168,8 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
             <a className="text-link" href="/bang-gia">
               Tra toàn bộ bảng giá từ TP.HCM
             </a>
+            {' · '}
+            <a className="text-link" href="/thue-xe-di-tinh">Chọn tuyến khác theo vùng</a>
           </p>
         </article>
         <div className="route-guides">
